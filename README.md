@@ -46,19 +46,19 @@ The Preliminary Talk slides give an overview of different scenarios and recommen
 
 - To **contact our tutors**, create a GitLab Issue and add one of the following Git handles into your issue description text. The subsequently listed tutor(s) are available: 
 
-    - `Robert Sama (Git handle @roberts95)`
-        - `Samuel Mitterrutzner (Git handle @samuelm00)`
-            
-            **If nobody responds**: If you want to contact a tutor or supervisor, **always use their Git handles in your issues description text**. Such that the respective person is notified about your inquiry by GitLab. To repeat: Do not assign a Git issue. We are only notified if you add the Git handle directly into the description text. **Do not use** @all as this would notify all supervisors, including those that are not relevant for you.
+   - `Robert Sama (Git handle @roberts95)`
+   - `Samuel Mitterrutzner (Git handle @samuelm00)`
 
-            As a last resort, you can contact the course [email](mailto:se2@swa.univie.ac.at) or tutor [email](mailto:se2.tutor@swa.univie.ac.at). 
+**If nobody responds**: If you want to contact a tutor or supervisor, **always use their Git handles in your issues description text**. Such that the respective person is notified about your inquiry by GitLab. To repeat: Do not assign a Git issue. We are only notified if you add the Git handle directly into the description text. **Do not use** @all as this would notify all supervisors, including those that are not relevant for you.
 
-            # Where will feedback and grades/points be published?
+As a last resort, you can contact the course [email](mailto:se2@swa.univie.ac.at) or tutor [email](mailto:se2.tutor@swa.univie.ac.at). 
 
-            We will support you by publishing feedback and grades/points (both on Moodle) on programming and design projects (PDP) attempts during the semester. You can find both in your SE2 Moodle course grade book. 
+# Where will feedback and grades/points be published?
 
-            In addition you can attend the PDP focussed lecture slots to present your attempts, receive feedback and discuss your ideas with your supervisor.
+We will support you by publishing feedback and grades/points (both on Moodle) on programming and design projects (PDP) attempts during the semester. You can find both in your SE2 Moodle course grade book. 
 
-            # Which functions should not be used?
+In addition you can attend the PDP focussed lecture slots to present your attempts, receive feedback and discuss your ideas with your supervisor.
 
-            GitLab is a powerful software that allows you to customize numerous settings and choose from various features. We would advise you to treat these settings and features with **respect and care**. For example, by simply clicking on each button, ignoring warnings etc. one could delete this repositorie’s master branch for good (no we can’t restore it eather). So: Think before you click!
+# Which functions should not be used?
+
+GitLab is a powerful software that allows you to customize numerous settings and choose from various features. We would advise you to treat these settings and features with **respect and care**. For example, by simply clicking on each button, ignoring warnings etc. one could delete this repositorie’s master branch for good (no we can’t restore it eather). So: Think before you click!
