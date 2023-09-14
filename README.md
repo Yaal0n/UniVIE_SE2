@@ -2,15 +2,15 @@
 
 # What is GIT used for?
 
-Unless otherwise explicitly stated, your deliverables are submitted via GitLab in this course. The last commit pushed before the deadline to the master branch on GitLab is decisive for the evaluation, grading, and feedback. You can also use this repository to prepare the presentation of programming task attempts for bonus points and feedback. Push your current state to this repository before the presentation, and the built-in code highlighting makes it easy to navigate and check out your attempt right here in GitLab. Achieved points will be published using Moodle. The latter, i.e., Moodle, will also cover your **Programming Tasks** feedback.
+Unless otherwise explicitly stated, your programming and design projects (PDP) deliverables are submitted via GitLab in this course. The last commit pushed before the deadline to the master branch on GitLab is decisive for the evaluation, grading, and feedback. You can also use this repository to prepare the presentation of attempts for bonus points and feedback. Push your current state to this repository before the presentation, and the built-in code highlighting makes it easy to navigate and check out your attempt right here in GitLab. Achieved points will be published using Moodle. The latter, i.e., Moodle, will also cover your **PDP** feedback.
 
 **Do not change the name of the master branch**: it must be called master. Only data that is in the master branch before the deadline (therefore committed **and** pushed before the deadline) will be taken into account during the submission interviews and evaluation. Double-check that you use the correct repository (i.e., the one relevant for this semester and this course). 
 
 # What folders are given and what are they for?
 
-We have added some predefined folders for you. Use them to hand in/upload your programming task submission for the respective programming task exercise. While doing so, please ensure:
+We have added some predefined folders for you. Use them to hand in/upload your PDP submission for the respective exercise. While doing so, please ensure:
 
-- The implementation of the programming task is complete, compiles, and is executable.
+- The implementation of theprogramming and design projects is complete, compiles, and is executable.
 - That you have stored your programming task implementations in the matching "to be graded" folders. Add only the attempts you want us to consider for grading there. Please store additional incomplete attempts from other programming tasks in a separate independent folder. We have already provided a specialized folder for this.
 - Please do not rename or change the predefined folders. Enable us to determine what task you have tackled by adding a short ReadMe to your implementation and name the project folders accordingly (e.g., Programming Task 1, Concurrency, etc.). Ensure that the given information denotes which programming task you tried to tackle. 
 - If you add or tackle multiple programming tasks, create separate projects for them. **Do not** store or upload your submissions (including code) in compressed files (i.e., **no** .zip, **no** .rar, **no** .7z, etc.).
