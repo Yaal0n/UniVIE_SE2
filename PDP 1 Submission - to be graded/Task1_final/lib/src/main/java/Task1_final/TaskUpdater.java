@@ -1,0 +1,74 @@
+package Task1_final;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class TaskUpdater {
+	Optional<String> name;
+	Optional<String> description;
+	Optional<LocalDate> dueDate;
+	boolean isCompleted;
+	
+	public List<ETaskAttributes> getAttributesToUpdate() throws NoAttributesToUpdateException{
+		List<ETaskAttributes> attributesNeededToUpdate = new ArrayList<>();
+		
+		if(name.isPresent()) {
+			attributesNeededToUpdate.add(ETaskAttributes.Name);
+		}
+
+		if(description.isPresent()) {
+			attributesNeededToUpdate.add(ETaskAttributes.Description);
+		}
+		
+		if(dueDate.isPresent()) {
+			attributesNeededToUpdate.add(ETaskAttributes.DueDate);
+		}
+
+		attributesNeededToUpdate.add(ETaskAttributes.CompletedStatus);
+		
+		if(attributesNeededToUpdate.isEmpty()) {
+			throw new NoAttributesToUpdateException("There were no attributes to update found in TaskUpdater!");
+		}
+		
+		return attributesNeededToUpdate;
+	}
+	
+	public String getName() {
+		return name.get();
+	}
+	
+	public String getDescription() {
+		return description.get();
+	}
+	
+	public LocalDate getDueDate() {
+		return dueDate.get();
+	}
+	
+	public boolean getIsCompleted() {
+		return isCompleted;
+	}
+			
+	public void setName(String name) {
+		this.name = Optional.of(name);
+	}
+	
+	public void setDescription(String description) {
+		this.description = Optional.of(description);
+	}
+	
+	public void setDueDate(LocalDate dueDate) {
+		this.dueDate = Optional.of(dueDate);
+	}
+	
+	public void setIsCompleted(boolean completed) {
+		isCompleted = completed;
+	}
+	
+	
+	
+	
+
+}
