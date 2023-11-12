@@ -92,10 +92,4 @@ public class TaskManager {
 	public Map<String, Task> getTasks() {
 		return tasks;
 	}
-	
-	public void deleteTask(String taskIDToDelete) throws TaskNotFoundException {
-		Task taskToDelete = searchTask(taskIDToDelete);
-		
-		tasks.remove(taskIDToDelete);
-	}
 }

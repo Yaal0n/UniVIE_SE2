@@ -1,0 +1,94 @@
+@startuml
+
+class Task {
+    - String taskID
+    - String taskName
+    - String description
+    - LocalDate dueDate
+    - boolean isCompleted
+    - Set<Category> categories
+    + Task(String, taskName, String, description, LocalDate dueDate)
+    + String getTaskID()
+    + String getTaskName()
+    + String getDescription()
+    + LocalDate getDueDate()
+    + boolean isCompleted()
+    + void setTaskName(String taskName)
+    + void setDescription(String description)
+    + void setDueDate(LocalDate dueDate)
+    + void setCompleted(boolean isCompleted)
+    + void addCategory(Category category)
+    + void removeCategory(Category category)
+}
+
+class TaskManager {
+    - Map<String, Task> tasks
+    - Map<String, Project> projects
+    + TaskManager()
+    + void addTask(Task newTask)
+    + void updateTask(String taskID, TaskUpdater taskUpdater)
+    + Task searchTask(String taskIDToSearch)
+    + void displayTasks()
+    + Map<String, Task> getTasks()
+    + void organizeTasksToProject(Set<Task> projectTasks)
+}
+
+class TaskUpdater {
+    - Optional<String> name
+    - Optional<String> description
+    - Optional<LocalDate> dueDate
+    - Optional<Boolean> isCompleted
+    + TaskUpdater()
+    + List<ETaskAttributes> getAttributesToUpdate()
+    + String getName()
+    + String getDescription()
+    + LocalDate getDueDate()
+    + boolean getIsCompleted()
+    + void setName(String name)
+    + void setDescription(String description)
+    + void setDueDate(LocalDate dueDate)
+    + void setIsCompleted(boolean completed)
+}
+
+class User {
+    - String username
+    - String email
+    - String password
+    + String getUsername()
+    + void setUsername(String username)
+    + String getEmail()
+    + void setEmail(String email)
+    + String getPassword()
+    + void setPassword(String password)
+}
+
+enum ETaskCategory {
+    VeryUrgent
+    Urgent
+    Medium
+    NotUrgent
+    SomeDay
+}
+
+class Project {
+    - String projectID
+    - String projectName
+    - Set<Task> tasks
+    + Project(String projectName)
+    + String getProjectID()
+    + String getProjectName()
+    + void setProjectName(String projectName)
+    + Set<Task> getTasks()
+    + void addTask(Task task)
+    + void removeTask(Task task)
+}
+
+Task "1..*" -- "1..*" ETaskCategory
+User ..> Task: uses
+User "1" -- "1" TaskManager
+User ..> TaskUpdater: uses
+TaskManager "1" --> "0..*" Task: manages 
+Project *-- "1..*" Task
+TaskManager "1" --> "0..*" Project: manages
+
+@enduml

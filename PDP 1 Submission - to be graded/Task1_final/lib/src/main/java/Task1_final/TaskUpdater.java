@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Optional;
 
 public class TaskUpdater {
-	Optional<String> name;
-	Optional<String> description;
-	Optional<LocalDate> dueDate;
-	Optional<Boolean> isCompleted;
+	private Optional<String> name;
+	private Optional<String> description;
+	private Optional<LocalDate> dueDate;
+	private Optional<Boolean> isCompleted;
 	
 	public TaskUpdater() {
 		name = Optional.empty();
