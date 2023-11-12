@@ -1,4 +1,4 @@
-package Task1_final;
+package Exceptions;
 
 public class InvalidTaskParameterException extends Exception {
 	

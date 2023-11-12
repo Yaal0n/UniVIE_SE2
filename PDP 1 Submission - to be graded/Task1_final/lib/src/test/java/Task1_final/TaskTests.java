@@ -7,6 +7,8 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 
+import Exceptions.InvalidTaskParameterException;
+
 public class TaskTests {
 
 	@Test

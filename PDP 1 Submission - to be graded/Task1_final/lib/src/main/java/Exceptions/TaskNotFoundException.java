@@ -1,4 +1,4 @@
-package Task1_final;
+package Exceptions;
 
 public class TaskNotFoundException extends Exception {
 

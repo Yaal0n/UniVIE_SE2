@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import Exceptions.NoAttributesToUpdateException;
+
 public class TaskUpdater {
 	private Optional<String> name;
 	private Optional<String> description;

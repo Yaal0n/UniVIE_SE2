@@ -10,6 +10,8 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.Executable;
 
+import Exceptions.NoAttributesToUpdateException;
+
 public class TaskUpdaterTests {
 	
 	@Test

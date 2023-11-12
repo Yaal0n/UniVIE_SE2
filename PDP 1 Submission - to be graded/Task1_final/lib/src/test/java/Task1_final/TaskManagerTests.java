@@ -9,6 +9,12 @@ import static org.junit.jupiter.api.Assertions.fail;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 
+import Exceptions.InvalidAttributeException;
+import Exceptions.InvalidTaskParameterException;
+import Exceptions.NoAttributesToUpdateException;
+import Exceptions.NoTasksException;
+import Exceptions.TaskNotFoundException;
+
 import org.junit.jupiter.api.function.Executable;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -146,7 +152,6 @@ public class TaskManagerTests {
 	@Test
 	public void giveInvalidTaskIDandTaskUpdater_updateTask_expectTaskNotFoundException() {
 		taskManager.addTask(testTask);
-		String taskID = testTask.getTaskID();
 		String invalidTaskID = "1234";
 		
 		TaskUpdater taskUpdater = new TaskUpdater();
