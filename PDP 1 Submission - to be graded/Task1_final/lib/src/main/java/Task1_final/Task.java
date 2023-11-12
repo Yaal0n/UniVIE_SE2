@@ -1,6 +1,7 @@
 package Task1_final;
 
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.UUID;
 
 public class Task {
@@ -26,6 +27,7 @@ public class Task {
 		this.taskName = taskName;
 		this.description = description;
 		this.dueDate = dueDate;
+		isCompleted = false;
 	}
 	
 	@Override
@@ -68,6 +70,23 @@ public class Task {
 
 	public void setCompleted(boolean isCompleted) {
 		this.isCompleted = isCompleted;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(taskID);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Task other = (Task) obj;
+		return Objects.equals(taskID, other.taskID);
 	}
 	
 	

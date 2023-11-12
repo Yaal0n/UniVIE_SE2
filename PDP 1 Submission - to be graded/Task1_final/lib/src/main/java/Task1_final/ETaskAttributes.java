@@ -4,5 +4,6 @@ public enum ETaskAttributes {
 	Name,
 	Description,
 	DueDate,
-	CompletedStatus
+	CompletedStatus,
+	Invalid
 }

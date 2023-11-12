@@ -6,8 +6,6 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-
-
 public class TaskManager {
 	private Map<String, Task> tasks;
 	private static Logger logger = LoggerFactory.getLogger(TaskManager.class);
@@ -26,7 +24,7 @@ public class TaskManager {
 		}
 	}
 	
-	public void updateTask(String taskID, TaskUpdater taskUpdater) {
+	public void updateTask(String taskID, TaskUpdater taskUpdater) throws NoAttributesToUpdateException, TaskNotFoundException, InvalidAttributeException {
 		List<ETaskAttributes> attributesToUpdate;
 		Task taskToUpdate;
 		
@@ -58,10 +56,13 @@ public class TaskManager {
 			logger.debug("Task after updating: " + taskToUpdate.toString());
 		} catch (NoAttributesToUpdateException e) {
 			logger.error("updateTask() caused NoAttributesToUpdateException: " + e.getMessage(), e);
+			throw e;
 		} catch (TaskNotFoundException e) {
 			logger.error("updateTask() caused TaskNotFoundException: " + e.getMessage(), e);
+			throw e;
 		} catch (InvalidAttributeException e) {
 			logger.error("updateTask() caused InvalidAttributeException: " + e.getMessage(), e);
+			throw e;
 		}
 	}
 	
@@ -80,10 +81,21 @@ public class TaskManager {
 		if(tasks.isEmpty()) {
 			NoTasksException noTasksException = new NoTasksException("There are no tasks in TaskManager to display!");
 			logger.error("displaTasks() in TaskManager caused NoTasksException: " + noTasksException.getMessage(), noTasksException);
+			throw noTasksException;
 		}
 		
 		for(Map.Entry<String, Task> task:tasks.entrySet()) {
 			System.out.println(task.getValue() + "\n");
 		}
+	}
+	
+	public Map<String, Task> getTasks() {
+		return tasks;
+	}
+	
+	public void deleteTask(String taskIDToDelete) throws TaskNotFoundException {
+		Task taskToDelete = searchTask(taskIDToDelete);
+		
+		tasks.remove(taskIDToDelete);
 	}
 }

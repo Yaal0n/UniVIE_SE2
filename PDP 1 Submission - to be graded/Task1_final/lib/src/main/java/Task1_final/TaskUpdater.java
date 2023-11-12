@@ -9,7 +9,14 @@ public class TaskUpdater {
 	Optional<String> name;
 	Optional<String> description;
 	Optional<LocalDate> dueDate;
-	boolean isCompleted;
+	Optional<Boolean> isCompleted;
+	
+	public TaskUpdater() {
+		name = Optional.empty();
+		description = Optional.empty();
+		dueDate = Optional.empty();
+		isCompleted = Optional.empty();
+	}
 	
 	public List<ETaskAttributes> getAttributesToUpdate() throws NoAttributesToUpdateException{
 		List<ETaskAttributes> attributesNeededToUpdate = new ArrayList<>();
@@ -25,8 +32,10 @@ public class TaskUpdater {
 		if(dueDate.isPresent()) {
 			attributesNeededToUpdate.add(ETaskAttributes.DueDate);
 		}
-
-		attributesNeededToUpdate.add(ETaskAttributes.CompletedStatus);
+		
+		if(isCompleted.isPresent()) {
+			attributesNeededToUpdate.add(ETaskAttributes.CompletedStatus);	
+		}
 		
 		if(attributesNeededToUpdate.isEmpty()) {
 			throw new NoAttributesToUpdateException("There were no attributes to update found in TaskUpdater!");
@@ -48,7 +57,7 @@ public class TaskUpdater {
 	}
 	
 	public boolean getIsCompleted() {
-		return isCompleted;
+		return isCompleted.get();
 	}
 			
 	public void setName(String name) {
@@ -64,7 +73,7 @@ public class TaskUpdater {
 	}
 	
 	public void setIsCompleted(boolean completed) {
-		isCompleted = completed;
+		isCompleted = Optional.of(completed);
 	}
 	
 	
