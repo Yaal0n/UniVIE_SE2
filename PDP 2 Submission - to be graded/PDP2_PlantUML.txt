@@ -1,0 +1,132 @@
+@startuml
+package trafficmonitoring {
+  class Main{}
+  
+  class TrafficSimulation {
+    -simulationStrategy : SimulationStrategy
+    +TrafficSimulation(simulationStrategy : SimulationStrategy)
+    +runSimulation() : void
+    +setSimulationStrategy(strategy : SimulationStrategy) : void
+  }
+}
+TrafficSimulation "1..*" -- "1" Main
+
+  package simulationStrategies {
+
+    abstract class SimulationStrategy {
+      -deviceFactory : DeviceFactory
+      {abstract} +simulate(steps : int) : void
+    }
+
+    class SingleTrafficLightSimulation {
+      -pedestrianSensor : PedestrianPresenceSensor
+      -vehiclePresenceSensorLeftLane : VehiclePresenceSensor
+      -vehiclePresenceSensorRightLane : VehiclePresenceSensor
+      -vehicleTrafficLightLeftLane : TrafficLightSensorActuator
+      -vehicleTrafficLightRightLane : TrafficLightSensorActuator
+      -pedestrianTrafficLight1 : TrafficLightSensorActuator
+      -pedestrianTrafficLight2 : TrafficLightSensorActuator
+      +switchToVehicleTraffic() : void
+      +switchToPedestrianTraffic() : void
+      +simulate(steps : int) : void
+      {static} VEHICLE_TRAFFIC : final int = 0
+      {static} PEDESTRIAN_TRAFFIC : final int = 1
+      {static} VEHICLE_WAITING : final int = 2
+      {static} PEDESTRIAN_WAITING : final int = 3
+    }
+
+    class FourWayIntersectionSimulation {
+      +FourWayIntersectionSimulation()
+      -trafficLights : TrafficLightSensorActuator[]
+      -vehicleSensors : VehiclePresenceSensor[]
+      -pedestrianSensors : PedestrianPresenceSensor[]
+      - switchTrafficLights() : void
+      +simulate(steps : int) : void
+      {static} NORTH : final int = 0
+      {static} EAST : final int = 1
+      {static} SOUTH : final int = 2
+      {static} WEST : final int = 3
+    }
+
+  }
+  SimulationStrategy ^-- SingleTrafficLightSimulation 
+  SimulationStrategy ^-- FourWayIntersectionSimulation 
+  TrafficSimulation "1" -- "1" SimulationStrategy
+
+  package observers {
+
+    interface DeviceObserver {
+      +update(device : Device) : void
+      +display() : void
+    }
+
+    class ConsoleOutput {
+      -device : Device
+      +update(device : Device) : void
+      +display() : void
+    }
+
+    class HistoryObserver {
+      -deviceHistory : List<Device>
+      +update(device : Device) : void
+      +display() : void
+    }
+
+  }
+  HistoryObserver ..|> DeviceObserver
+  ConsoleOutput ..|> DeviceObserver
+
+  package sensors {
+
+    interface Subject {
+      +addObserver(observer : Observer) : void
+      +removeObserver(observer : Observer) : void
+      +notifyObservers() : void
+    }
+
+    abstract class Device implements Subject {
+      -name : String
+      -observers : List<Observer>
+      -stateID : int
+      +Device(name : String)
+      +getName() : String
+      +setName(name : String) : void
+      +getStateID() : int
+      +addObserver(observer : Observer) : void
+      +removeObserver(observer : Observer) : void
+      +notifyObservers() : void
+    }
+
+
+    class TrafficLightSensorActuator extends Device {
+      -lightStatus : LightStatus = RED
+    }
+
+    class VehiclePresenceSensor extends Device {
+      -vehiclePresent : boolean = false
+    }
+
+    class PedestrianPresenceSensor extends Device {
+      -pedestrianPresent : boolean = false
+    }
+  }
+  DeviceObserver "0..*" -- "1" Device
+  
+  package helpers {
+    enum LightStatus {
+      RED
+      ORANGE
+      GREEN
+    }
+    
+    class DeviceFactory {
+      +createDevice(deviceClass : Class<*>, name : String) : T extends Device
+    }
+
+  }
+
+  DeviceFactory "1" -- "0..*" Device : createDevice
+  LightStatus .. TrafficLightSensorActuator
+
+
+@enduml

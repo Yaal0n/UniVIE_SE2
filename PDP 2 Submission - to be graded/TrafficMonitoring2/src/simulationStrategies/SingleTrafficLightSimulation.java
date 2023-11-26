@@ -1,6 +1,10 @@
-package trafficmonitoring;
+package simulationStrategies;
 
-public class SingleTrafficLightSimulation {
+import sensors.*;
+import helpers.LightStatus;
+import observers.*;
+
+public class SingleTrafficLightSimulation extends SimulationStrategy{
     static final int VEHICLE_TRAFFIC = 0;
     static final int PEDESTRIAN_TRAFFIC = 1;
     static final int VEHICLE_WAITING = 2;
@@ -9,15 +13,16 @@ public class SingleTrafficLightSimulation {
     int state = VEHICLE_TRAFFIC;
     String[] simulationStateNames = {"Vehicle Traffic", "Pedestrian Traffic", "Vehicle Waiting",
             "Pedestrian Waiting"};
-
-
-    PedestrianPresenceSensor pedestrianSensor = new PedestrianPresenceSensor("Pedestrian Present");
-    VehiclePresenceSensor vehiclePresenceSensorLeftLane = new VehiclePresenceSensor("Left Lane Vehicle Present");
-    VehiclePresenceSensor vehiclePresenceSensorRightLane = new VehiclePresenceSensor("Right Lane Vehicle Present");
-    TrafficLightSensorActuator vehicleTrafficLightLeftLane = new TrafficLightSensorActuator("Traffic Light Vehicles Left Lane");
-    TrafficLightSensorActuator vehicleTrafficLightRightLane = new TrafficLightSensorActuator("Traffic Light Vehicles Right Lane");
-    TrafficLightSensorActuator pedestrianTrafficLight1 = new TrafficLightSensorActuator("Traffic Light Pedestrians 1");
-    TrafficLightSensorActuator pedestrianTrafficLight2 = new TrafficLightSensorActuator("Traffic Light Pedestrians 2");
+    
+    PedestrianPresenceSensor pedestrianSensor = getDeviceFactory().createDevice(PedestrianPresenceSensor.class, "Pedestrian Present");
+    
+    
+    VehiclePresenceSensor vehiclePresenceSensorLeftLane = getDeviceFactory().createDevice(VehiclePresenceSensor.class, "Left Lane Vehicle Present");
+    VehiclePresenceSensor vehiclePresenceSensorRightLane = getDeviceFactory().createDevice(VehiclePresenceSensor.class, "Right Lane Vehicle Present");
+    TrafficLightSensorActuator vehicleTrafficLightLeftLane = getDeviceFactory().createDevice(TrafficLightSensorActuator.class, "Traffic Light Vehicles Left Lane");
+    TrafficLightSensorActuator vehicleTrafficLightRightLane = getDeviceFactory().createDevice(TrafficLightSensorActuator.class, "Traffic Light Vehicles Right Lane");
+    TrafficLightSensorActuator pedestrianTrafficLight1 = getDeviceFactory().createDevice(TrafficLightSensorActuator.class, "Traffic Light Pedestrians 1");
+    TrafficLightSensorActuator pedestrianTrafficLight2 = getDeviceFactory().createDevice(TrafficLightSensorActuator.class, "Traffic Light Pedestrians 2");
 
     public void switchToVehicleTraffic() {
         pedestrianTrafficLight1.setLightStatus(LightStatus.RED);
@@ -41,8 +46,15 @@ public class SingleTrafficLightSimulation {
         pedestrianTrafficLight2.setLightStatus(LightStatus.GREEN);
     }
 
-    public void simulate(int steps) {
-        for (int i = 0; i < steps; i++) {
+	@Override
+	public void simulate(int steps) {
+		DeviceObserver pedestrianSensorObserver = new ConsoleOutput();
+	    pedestrianSensor.addObserver(pedestrianSensorObserver);
+	    
+	    DeviceObserver historyObserver = new HistoryObserver();
+	    pedestrianSensor.addObserver(historyObserver);
+	    
+		for (int i = 0; i < steps; i++) {
             System.out.println("STEP: " + i + " (State: " + simulationStateNames[state] + ")");
 
             switch (state) {
@@ -78,5 +90,5 @@ public class SingleTrafficLightSimulation {
                 }
             }
         }
-    }
+	}
 }
