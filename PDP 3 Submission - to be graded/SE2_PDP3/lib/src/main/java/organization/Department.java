@@ -1,7 +1,17 @@
-package main;
+package organization;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import EmployeeSearch.EmployeeSearchStrategy;
+import EmployeeSearch.EmployeeSearcher;
+import EmployeeSearch.IdSearchStrategy;
+import EmployeeSearch.JobPositionSearchStrategy;
+import EmployeeSearch.NameSearchStrategy;
+import EmployeeSearch.SalaryRangeSearch;
+import Exceptions.SearchParameterNonExistentException;
+import helpers.ESearchParameters;
+import helpers.EmployeeSearchParameters;
 
 public class Department implements OrganizationComponent{
 	private String name;

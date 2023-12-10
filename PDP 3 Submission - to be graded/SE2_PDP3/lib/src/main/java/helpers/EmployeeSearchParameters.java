@@ -1,13 +1,15 @@
-package main;
+package helpers;
 
 import java.util.Optional;
 import java.util.UUID;
+
+import Exceptions.SearchParameterNonExistentException;
 
 public class EmployeeSearchParameters {
 	private ESearchParameters parameter;
 	private Optional<String> employeeName;
 	private Optional<UUID> employeeID;
-	private Optional<JobPosition> jobPosition;
+	private Optional<EJobPosition> jobPosition;
 	private Optional<Double> salaryLowerLimit;
 	private Optional<Double> salaryUpperLimit;
 	
@@ -55,14 +57,14 @@ public class EmployeeSearchParameters {
 		this.employeeID = Optional.of(employeeID);
 	}
 	
-	public JobPosition getJobPosition() throws SearchParameterNonExistentException {
+	public EJobPosition getJobPosition() throws SearchParameterNonExistentException {
 		if(jobPosition.isEmpty()) {
 			throw new SearchParameterNonExistentException("Employee JobPosition to search for does not exist!");
 		}
 		return jobPosition.get();
 	}
 	
-	public void setJobPosition(JobPosition jobPosition) {
+	public void setJobPosition(EJobPosition jobPosition) {
 		this.jobPosition = Optional.of(jobPosition);
 	}
 	

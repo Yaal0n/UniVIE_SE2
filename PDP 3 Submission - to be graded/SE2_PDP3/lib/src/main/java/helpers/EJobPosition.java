@@ -1,6 +1,6 @@
-package main;
+package helpers;
 
-public enum JobPosition {
+public enum EJobPosition {
 	SoftwareEngineer,
 	MarketingManager,
 	HR,

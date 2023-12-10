@@ -1,8 +1,12 @@
-package main;
+package EmployeeSearch;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import Exceptions.SearchParameterNonExistentException;
+import helpers.EmployeeSearchParameters;
+import organization.Employee;
 
 public class IdSearchStrategy implements EmployeeSearchStrategy {
 

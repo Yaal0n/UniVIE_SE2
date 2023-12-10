@@ -1,7 +1,14 @@
-package main;
+package organization;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
+import Exceptions.SearchParameterNonExistentException;
+import externalSystem.EmployeeAdapter;
+import externalSystem.ExternalEmployee;
+import helpers.ESearchParameters;
+import helpers.EmployeeSearchParameters;
+import helpers.EJobPosition;
 
 public class OrganizationFacade {
     private Map<UUID,Employee> employees;
@@ -17,7 +24,7 @@ public class OrganizationFacade {
         }
     }
 
-    public void addEmployee(String name, JobPosition position, double salary) {
+    public void addEmployee(String name, EJobPosition position, double salary) {
         Employee newEmployee = new Employee(name, position, salary);
         employees.put(newEmployee.getEmployeeID(), newEmployee);
     }

@@ -1,5 +1,7 @@
-package main;
+package externalSystem;
 import com.google.gson.Gson;
+
+import organization.Employee;
 
 public class EmployeeAdapter implements ExternalEmployee {
 	private Employee employee;

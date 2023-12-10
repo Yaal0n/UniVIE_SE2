@@ -1,7 +1,12 @@
-package main;
+package EmployeeSearch;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import Exceptions.SearchParameterNonExistentException;
+import helpers.EmployeeSearchParameters;
+import organization.Employee;
+import organization.OrganizationComponent;
 
 public class EmployeeSearcher {
 	private EmployeeSearchStrategy searchStrategy;

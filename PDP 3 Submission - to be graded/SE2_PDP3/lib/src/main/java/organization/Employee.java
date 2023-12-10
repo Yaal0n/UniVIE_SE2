@@ -1,14 +1,16 @@
-package main;
+package organization;
 
 import java.util.UUID;
 
+import helpers.EJobPosition;
+
 public class Employee implements OrganizationComponent{
 	private String name;
-	private JobPosition jobPosition;
+	private EJobPosition jobPosition;
 	private UUID employeeID;
 	private double salary;
 	
-	public Employee(String employeeName, JobPosition jobTitle, double employeeSalary) {
+	public Employee(String employeeName, EJobPosition jobTitle, double employeeSalary) {
 		name = employeeName;
 		jobPosition = jobTitle;
 		employeeID = UUID.randomUUID();
@@ -36,7 +38,7 @@ public class Employee implements OrganizationComponent{
 		return name;
 	}
 
-	public JobPosition getJobPosition() {
+	public EJobPosition getJobPosition() {
 		return jobPosition;
 	}
 

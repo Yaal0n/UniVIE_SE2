@@ -1,7 +1,11 @@
-package main;
+package EmployeeSearch;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import Exceptions.SearchParameterNonExistentException;
+import helpers.EmployeeSearchParameters;
+import organization.Employee;
 
 public class SalaryRangeSearch implements EmployeeSearchStrategy{
 

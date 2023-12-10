@@ -1,18 +1,21 @@
-package main;
+package EmployeeSearch;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import Exceptions.SearchParameterNonExistentException;
+import helpers.EmployeeSearchParameters;
+import organization.Employee;
 
-public class JobPositionSearchStrategy implements EmployeeSearchStrategy {
+public class NameSearchStrategy implements EmployeeSearchStrategy {
 
 	@Override
 	public List<Employee> searchEmployees(EmployeeSearchParameters employeeParameters, List<Employee> employeesToSearch) throws SearchParameterNonExistentException {
-		JobPosition jobPositionToSearch = employeeParameters.getJobPosition();
+		String nameToSearch = employeeParameters.getEmployeeName();
 		List<Employee> foundEmployees = new ArrayList<Employee>();
 		
 		for(Employee employee:employeesToSearch) {
-			if(employee.getJobPosition().equals(jobPositionToSearch)) {
+			if(employee.getEmployeeID().equals(nameToSearch)) {
 				foundEmployees.add(employee);
 			}
 		}

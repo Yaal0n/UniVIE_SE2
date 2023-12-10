@@ -1,4 +1,4 @@
-package main;
+package organization;
 
 public interface OrganizationComponent {
 	void add(OrganizationComponent member);
